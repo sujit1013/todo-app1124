@@ -21,6 +21,14 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
     if (e.key === 'Escape') setEditing(false)
   }
 
+  const priorityInfo = {
+    high: { label: '🔴 High', color: '#ffdddd' },
+    medium: { label: '🟡 Medium', color: '#fff3cd' },
+    low: { label: '🟢 Low', color: '#d4edda' },
+  }
+
+  const priority = priorityInfo[todo.priority] || priorityInfo.medium
+
   if (editing) {
     return (
       <li>
@@ -37,12 +45,41 @@ export default function TodoItem({ todo, onToggle, onDelete, onEdit }) {
   }
 
   return (
-    <li>
+    <li style={{ marginBottom: '12px' }}>
       <label>
-        <input type="checkbox" checked={todo.done} onChange={() => onToggle(todo.id)} />
-        <span onDoubleClick={startEdit} style={{ textDecoration: todo.done ? 'line-through' : 'none' }}>{todo.text}</span>
+        <input
+          type="checkbox"
+          checked={todo.done}
+          onChange={() => onToggle(todo.id)}
+        />
+
+        <span
+          onDoubleClick={startEdit}
+          style={{
+            textDecoration: todo.done ? 'line-through' : 'none',
+            marginLeft: '5px',
+          }}
+        >
+          {todo.text}
+        </span>
       </label>
-      <button onClick={() => onDelete(todo.id)} aria-label={`${todo.text}を削除`}>
+
+      <span
+        style={{
+          backgroundColor: priority.color,
+          padding: '4px 8px',
+          borderRadius: '5px',
+          marginLeft: '10px',
+          fontSize: '12px',
+        }}
+      >
+        {priority.label}
+      </span>
+
+      <button
+        onClick={() => onDelete(todo.id)}
+        aria-label={`${todo.text}を削除`}
+      >
         削除
       </button>
     </li>
